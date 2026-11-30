@@ -2,18 +2,30 @@
 <html>
 <head>
   <style>
-    body { width: 210px; font-family: sans-serif; padding: 12px; text-align: center; margin: 0; background: #f9f9f9; }
-    h3 { font-size: 14px; margin: 0 0 10px 0; color: #333; word-break: break-all; }
-    button { width: 100%; padding: 8px; margin-bottom: 6px; cursor: pointer; background: #0066cc; color: white; border: none; border-radius: 4px; font-weight: bold; }
+    body { width: 220px; font-family: sans-serif; padding: 12px; text-align: center; margin: 0; background: #f9f9f9; }
+    h3 { font-size: 14px; margin: 0 0 8px 0; color: #333; word-break: break-all; }
+    .stats { font-size: 12px; background: #fff; padding: 8px; border-radius: 4px; margin-bottom: 8px; border: 1px solid #ddd; text-align: left; }
+    .stats div { margin-bottom: 4px; color: #555; }
+    button { width: 100%; padding: 8px; margin-bottom: 6px; cursor: pointer; background: #0066cc; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; }
     button:hover { background: #0052a3; }
     #picker-btn { background: #e65c00; }
     #picker-btn:hover { background: #cc5200; }
+    #unhide-btn { background: #6c757d; }
+    #unhide-btn:hover { background: #5a6268; }
   </style>
 </head>
 <body>
   <h3 id="site-name">Loading...</h3>
+  
+  <div class="stats">
+    <div>Ads blocked on site: <strong id="site-count">0</strong></div>
+    <div>Total ads blocked: <strong id="total-count">0</strong></div>
+  </div>
+
   <button id="toggle-btn">Pause on this site</button>
   <button id="picker-btn">Pick element to hide</button>
+  <button id="unhide-btn">Unhide last element</button>
+  
   <script src="popup.js"></script>
 </body>
 </html>

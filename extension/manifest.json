@@ -4,6 +4,7 @@
   "version": "1.0",
   "permissions": [
     "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
     "storage",
     "activeTab",
     "scripting"
