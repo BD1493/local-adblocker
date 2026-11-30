@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Local AdBlocker",
+  "version": "1.0",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "stevenblack_rules",
+        "enabled": true,
+        "path": "rules/stevenblack.json"
+      },
+      {
+        "id": "easylist_rules",
+        "enabled": true,
+        "path": "rules/easylist.json"
+      },
+      {
+        "id": "easyprivacy_rules",
+        "enabled": true,
+        "path": "rules/easyprivacy.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
